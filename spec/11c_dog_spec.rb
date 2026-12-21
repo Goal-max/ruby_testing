@@ -49,6 +49,6 @@ describe Dog do
 
   # remove the 'x' before running this test
   it 'is sleeping' do
-    expect(bruno).not_to be_barking
+    expect(bruno).to be_sleeping
   end
 end
