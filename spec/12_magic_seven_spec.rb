@@ -91,14 +91,12 @@ describe MagicSeven do
 
   # The following tests will need you to create new instances of MagicSeven with
   # a specific value for the random_number.
-  subject(:game) {described_class.new(12)}
   describe '#subtract_random_number' do
-    context 'when the previous step is 20' do
-      it 'returns 8' do 
-        random_number = game.random_number
-        previous_step = 20
-        result = previous_step - random_number
-        expect(result).to eq(8)
+    context 'when random number is 12' do 
+      it 'returns 12' do
+        subject { described_class.new(12) }
+        result = game.random_number
+        expect(result).to eq(12)
       end
     end
   end
@@ -106,9 +104,12 @@ describe MagicSeven do
   # The #play method will always return seven! Test this game, using any
   # integer as the random_number. Update the context with the number.
   describe '#play' do
-    context 'when the random number is ...' do
+    context 'when the random number is 100' do
       # remove the 'x' before running this test
       xit 'will return 7' do
+        subject(:game) { described_class.new(100) }
+        result = game.play
+        expect(result).to eq(7)
       end
     end
 
