@@ -118,7 +118,7 @@ describe MagicSeven do
     context 'when the random number is 26' do
       # remove the 'x' before running this test
       random_number = 26
-      subject(:game) { described_class.new (random_number) }
+      subject(:game) { described_class.new(random_number) }
       it 'will return 7' do
         result = game.play
         expect(result).to eq(7)
@@ -128,7 +128,7 @@ describe MagicSeven do
     context 'when the random number is 66' do
       # remove the 'x' before running this test
       random_number = 66
-      subject(:game) {described_class.new(random_number) }
+      subject(:game) { described_class.new(random_number) }
       it 'will return 7' do
         result = game.play
         expect(result).to eq(7)
