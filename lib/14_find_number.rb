@@ -11,4 +11,9 @@ class FindNumber
     @answer = answer.value
     @guess = guess
   end
+
+  def make_guess
+    sum = min + max
+    sum.div(2)
+  end
 end

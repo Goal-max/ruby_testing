@@ -118,7 +118,7 @@ describe FindNumber do
     # Create a random_number double called 'number_guessing'. Allow the double
     # to receive 'value' and return the value of 8, in one of the two ways
     # explained above.
-
+    let(:number_guessing) { double('number_guessing') }
     subject(:game_guessing) { described_class.new(0, 9, number_guessing) }
 
     # Before you write the #make_guess method:
@@ -127,7 +127,9 @@ describe FindNumber do
     # It will fail with an undefined method error because you haven't
     # written #make_guess yet!
     context 'when min is 0 and max is 9' do
-      xit 'returns 4' do
+      it 'returns 4' do
+        allow(number_guessing).to receive(:value).and_return(8)
+        expect(game_guessing.make_guess).to eq(4)
       end
     end
 
@@ -139,8 +141,12 @@ describe FindNumber do
     # new instance of FindNumber for each context, but you can use the same
     # random number double created inside this method's describe block.
 
+    let(:number) { double('number', value: 8) }
     context 'when min is 5 and max is 9' do
-      xit 'returns 7' do
+      subject(:game_guessing) { described_class.new(5, 9, number) }
+      it 'returns 7' do
+      allow(number).to receive(:value).and_return(8)
+      expect(game_guessing.make_guess).to eq(7)
       end
     end
 
