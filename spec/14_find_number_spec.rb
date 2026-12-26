@@ -151,17 +151,29 @@ describe FindNumber do
     end
 
     context 'when min is 8 and max is 9' do
-      xit 'returns 8' do
+      subject(:game_three) { described_class.new(8, 9,
+                            number_guessing).make_guess }
+      it 'returns 8' do
+        allow(number_guessing).to receive(:value).and_return(8)
+        expect(game_three).to eq(8)
       end
     end
 
     context 'when min is 0 and max is 3' do
-      xit 'returns 1' do
+      subject(:game_four) { described_class.new(0, 3, number_guessing).
+                            make_guess }
+      it 'returns 1' do
+        allow(number_guessing).to receive(:value).and_return(8)
+        expect(game_four).to eq(1)
       end
     end
 
     context 'when min and max both equal 3' do
-      xit 'returns 3' do
+      subject(:game_four) { described_class.new(3, 3, number_guessing).
+                            make_guess }
+      it 'returns 3' do
+        allow(number_guessing).to receive(:value).and_return(8)
+        expect(subject).to eq(3)
       end
     end
   end
