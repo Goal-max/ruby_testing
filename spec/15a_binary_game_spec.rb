@@ -129,8 +129,6 @@ describe BinaryGame do
     # https://rspec.info/features/3-12/rspec-mocks/configuring-responses/returning-a-value/
 
     context 'when user inputs an incorrect value once, then a valid input' do
-      let(:letter) { 't' }
-      let(:valid_input) { '1' }
       before do
         letter = 't'
         valid_input = '1'
@@ -148,9 +146,18 @@ describe BinaryGame do
 
     context 'when user inputs two incorrect values, then a valid input' do
       before do
+        letter = 't'
+        symbol = '&'
+        number = '5'
+        allow(game_input).to receive(:gets).and_return(letter, symbol, number)
       end
 
-      xit 'completes loop and displays error message twice' do
+      it 'completes loop and displays error message twice' do
+        min = game_input.instance_variable_get(:@minimum)
+        max = game_input.instance_variable_get(:@maximum)
+        error_message = "Input error! Please enter a number between #{min} or #{max}."
+        expect(game_input).to receive(:puts).and_return(error_message).twice
+        game_input.player_input(min, max)
       end
     end
   end
