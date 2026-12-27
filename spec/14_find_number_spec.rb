@@ -279,5 +279,13 @@ describe FindNumber do
         to_not change { narrow_range_game.max }
       end
     end
+
+    context 'when the guess is 7, min=6, max=8' do
+      subject(:final_game) { described_class.new(6, 8, number_range, 7 )}
+      it 'updates min to be same value as max' do 
+        expect { final_game.update_range }
+          .to change { final_game.min }.to(final_game.max)
+      end
+    end
   end
 end
