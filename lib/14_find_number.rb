@@ -24,7 +24,7 @@ class FindNumber
   def update_range
     if @guess < @answer
       @min = @guess + 1
-    else 
+    elsif @guess > @answer
       @max = @guess - 1
     end
   end

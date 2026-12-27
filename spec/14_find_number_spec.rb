@@ -129,7 +129,8 @@ describe FindNumber do
     context 'when min is 0 and max is 9' do
       it 'returns 4' do
         allow(number_guessing).to receive(:value).and_return(8)
-        expect(game_guessing.make_guess).to eq(4)
+        guess = game_guessing.make_guess
+        expect(guess).to eq(4)
       end
     end
 
