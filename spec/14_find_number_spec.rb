@@ -180,6 +180,7 @@ describe FindNumber do
 
   # ASSIGNMENT: METHOD #2
   describe '#game_over?' do
+    let(:answer) { double('answer', value: 2) }
     context 'when guess and random_number are equal' do
       # Create another subject and random_number double with meaningful names.
       # The subject will need to specify the number value of @guess.
@@ -190,7 +191,9 @@ describe FindNumber do
       # the random_number double's value above. Remember that this test will not
       # be able to pass yet because you haven't written the method!
 
-      xit 'is game over' do
+      subject(:game_over) { described_class.new(1, 9, answer, 2) }
+      it 'is game over' do
+        expect(game_over).to be_game_over
       end
     end
 
@@ -201,7 +204,9 @@ describe FindNumber do
     # NOT equal the random_number double's value above.
 
     context 'when guess and random_number are not equal' do
-      xit 'is not game over' do
+      subject(:not_game_over) { described_class.new(0, 9, answer, 1) }
+      it 'is not game over' do
+        expect(not_game_over).to_not be_game_over
       end
     end
   end
@@ -225,20 +230,29 @@ describe FindNumber do
     context 'when the guess is less than the answer' do
       subject(:low_guess_game) { described_class.new(0, 9, number_range, 4) }
 
-      xit 'updates min to 5' do
+      it 'updates min to 5' do
+        low_guess_game.update_range
+        expect(low_guess_game.min).to eq(5)
       end
 
-      xit 'does not update max' do
+      it 'does not update max' do
+        low_guess_game.update_range
+        expect(low_guess_game.max).to eq(9)
       end
     end
 
     context 'when the guess is more than the answer' do
       subject(:high_guess_game) { described_class.new(0, 9, number_range, 9) }
-
-      xit 'does not update min' do
+      before do
+        high_guess_game.update_range
       end
 
-      xit 'updates max to 8' do
+      it 'does not update min' do
+        expect(high_guess_game.min).to eq(0)
+      end
+
+      it 'updates max to 8' do
+        expect(high_guess_game.max).to eq(8)
       end
     end
 
@@ -254,10 +268,17 @@ describe FindNumber do
     # Write a test for any 'edge cases' that you can think of, for example:
 
     context 'when the guess is 7, min=5, and max=8' do
-      xit 'updates min to the same value as max' do
+      subject(:narrow_range_game) { described_class.new(5, 8, number_range, 7) }
+      before do 
+        narrow_range_game.update_range
+      end
+      it 'updates min to the same value as max' do
+        expect(narrow_range_game.min).to eq(narrow_range_game.max)
       end
 
-      xit 'does not update max' do
+      it 'does not update max' do
+        expect { narrow_range_game.update_range }.
+        to_not change { narrow_range_game.max }
       end
     end
   end
