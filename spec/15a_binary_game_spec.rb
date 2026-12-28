@@ -166,14 +166,23 @@ describe BinaryGame do
 
   # Create a new instance of BinaryGame and write a test for the following two
   # context blocks.
+
   describe '#verify_input' do
     # Located inside #player_input (Looping Script Method)
     # Query Method -> Test the return value
 
     # NOTE: #verify_input will only return a number if it is between?(min, max)
+    random_number = 6
+    subject(:game) { described_class.new(1, 9, random_number) }
+    min = game.instance_variable_get(:@minimum)
+    max = game.instance_variable_get(:@maximum)
 
     context 'when given a valid input as argument' do
-      xit 'returns valid input' do
+      it 'returns valid input' do
+        valid_input = 5
+        allow(game).to receive(:gets).and_return(valid_input)
+        expect(game.verify_input).to receive(min, max, valid_input)
+          .and_return(valid_input)
       end
     end
 
