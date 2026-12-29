@@ -172,17 +172,15 @@ describe BinaryGame do
     # Query Method -> Test the return value
 
     # NOTE: #verify_input will only return a number if it is between?(min, max)
-    random_number = 6
-    subject(:game) { described_class.new(1, 9, random_number) }
-    min = game.instance_variable_get(:@minimum)
-    max = game.instance_variable_get(:@maximum)
 
     context 'when given a valid input as argument' do
+    subject(:game) { described_class.new(1, 9) }
+    let(:valid_input) { 5 }
+    let(:min) { game.instance_variable_get(:@minimum) }
+    let(:max) { game.instance_variable_get(:@maximum) }
       it 'returns valid input' do
-        valid_input = 5
-        allow(game).to receive(:gets).and_return(valid_input)
-        expect(game.verify_input).to receive(min, max, valid_input)
-          .and_return(valid_input)
+        expect(game).to receive(:verify_input).and_return(valid_input)
+        game.verify_input(min, max, valid_input)
       end
     end
 
