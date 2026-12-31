@@ -280,7 +280,10 @@ describe BinaryGame do
 
     # Write a test for the following context.
     context 'when game minimum and maximum is 100 and 600' do
-      xit 'returns 9' do
+      subject(:game_eleven) { described_class.new(100, 600) }
+      it 'returns 9' do
+        maximum = game_eleven.maximum_guesses
+        expect(maximum).to eq(9)
       end
     end
   end
