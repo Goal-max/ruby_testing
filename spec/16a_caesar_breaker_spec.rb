@@ -44,7 +44,13 @@ describe CaesarBreaker do
     # Located inside #decrypt (Public Script Method)
 
     # Method with Outgoing Command -> Test that a message is sent
-    xit 'sends translate 26 times' do
+    it 'sends translate 26 times' do
+      expect(translator).to receive(:translate).exactly(26).times
+      phrase.create_decrypted_messages
+    end
+
+    it 'sends message to decrypted_messages 26 times' do 
+      expect(instance_variable_get(:@decrypted_messages)).to receive(:<<).exactly(26).times
     end
   end
 
