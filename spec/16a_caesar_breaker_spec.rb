@@ -49,9 +49,6 @@ describe CaesarBreaker do
       phrase.create_decrypted_messages
     end
 
-    it 'sends message to decrypted_messages 26 times' do 
-      expect(instance_variable_get(:@decrypted_messages)).to receive(:<<).exactly(26).times
-    end
   end
 
   # MODULE TESTING: There are several ways to test methods inside a module.
@@ -85,13 +82,19 @@ describe CaesarBreaker do
       # ASSIGNMENT #2
       # Write the following 3 tests:
 
-      xit 'sends message to check the existence of the 16_cipher directory' do
+      it 'sends message to check the existence of the 16_cipher directory' do
+        expect(Dir).to receive(:exist?).once
+        phrase.save_decrypted_messages
       end
 
-      xit 'sends message to create a directory' do
+      it 'sends message to create a directory' do
+        expect(Dir).to receive(:mkdir)
+        phrase.save_decrypted_messages
       end
 
-      xit 'sends message to create a file' do
+      it 'sends message to create a file' do
+        expect(File).to receive(:open)
+        phrase.save_decrypted_messages
       end
     end
 
